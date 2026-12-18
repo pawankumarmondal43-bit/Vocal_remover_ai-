@@ -1,0 +1,77 @@
+name: Build Windows EXE Installer
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag to attach the .exe files to (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build StemForge_by__Susovan Windows (.exe)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install web dependencies & build frontend
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Determine release tag & sync desktop version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $tag = "${{ github.event.inputs.release_tag }}"
+          } elseif ("${{ github.event_name }}" -eq "release") {
+            $tag = "${{ github.event.release.tag_name }}"
+          } else {
+            $tag = "${{ github.ref_name }}"
+          }
+          $cleanVer = $tag -replace '^v', ''
+          if ($cleanVer -notmatch '^\d+\.\d+\.\d+') {
+            $cleanVer = '1.0.0'
+          }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+          echo "clean=$cleanVer" >> $env:GITHUB_OUTPUT
+          node -e "const fs=require('fs');const p='desktop/package.json';const pkg=JSON.parse(fs.readFileSync(p,'utf8'));pkg.version='$cleanVer';fs.writeFileSync(p,JSON.stringify(pkg,null,2)+'\n');"
+
+      - name: Install desktop dependencies & build Windows .exe installers
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist:win
+
+      - name: Upload Windows .exe workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: StemForge_by__Susovan-Windows-EXE
+          path: desktop/release/*.exe
+
+      - name: Attach Windows .exe files to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          files: desktop/release/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

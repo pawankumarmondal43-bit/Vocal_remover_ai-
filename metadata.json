@@ -1,0 +1,6 @@
+{
+  "name": "StemForge — AI Audio Stem Separator",
+  "description": "High-speed batch AI audio stem separation studio for isolating vocals, BGM, drums, bass, and instruments with real-time progress and multi-track waveform mixing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

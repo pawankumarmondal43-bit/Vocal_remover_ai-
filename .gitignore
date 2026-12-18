@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+models/
+desktop/dist/
+desktop/release/
+desktop/build/
+desktop/server-bundle.mjs

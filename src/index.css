@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #e7f7ee;
+    color: #0b110e;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crystal water-glass surfaces — ultra-transparent lighter green, pure white, obsidian black */
+.liquid-canvas {
+  position: relative;
+  background-color: #dff5e9;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(134, 239, 172, 0.52) 0%, transparent 46%),
+    radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.85) 0%, transparent 44%),
+    radial-gradient(circle at 76% 86%, rgba(110, 231, 183, 0.42) 0%, transparent 50%),
+    linear-gradient(148deg, #ecfbf2 0%, #d4f2e1 52%, #e6f9ee 100%);
+}
+
+.glass-header {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(226, 250, 236, 0.24) 100%),
+    rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px) saturate(185%) brightness(1.03);
+  -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(15, 76, 44, 0.08),
+    0 10px 30px -14px rgba(10, 38, 24, 0.16);
+}
+
+.glass-panel {
+  background:
+    linear-gradient(132deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(214, 248, 229, 0.06) 66%, rgba(255, 255, 255, 0.28) 100%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.26) 0%, rgba(216, 248, 230, 0.14) 55%, rgba(255, 255, 255, 0.24) 100%);
+  backdrop-filter: blur(11px) saturate(185%) brightness(1.04);
+  -webkit-backdrop-filter: blur(11px) saturate(185%) brightness(1.04);
+  border: 1.25px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.94),
+    inset 2px 0 5px rgba(255, 255, 255, 0.58),
+    inset -2px 0 4px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 5px rgba(16, 102, 54, 0.14),
+    0 18px 38px -16px rgba(10, 40, 24, 0.19),
+    0 3px 10px -2px rgba(10, 40, 24, 0.07);
+}
+
+.glass-tab {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(220, 250, 234, 0.22) 100%);
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 3px rgba(16, 102, 54, 0.11),
+    0 8px 20px -10px rgba(10, 40, 24, 0.16);
+}
+
+.glass-button {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.18) 54%, rgba(220, 250, 234, 0.26) 100%);
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 3px rgba(16, 102, 54, 0.12),
+    0 8px 20px -10px rgba(10, 40, 24, 0.16);
+}
+
+.glass-button:hover {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(226, 252, 238, 0.42) 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 3px rgba(16, 102, 54, 0.14),
+    0 12px 24px -10px rgba(10, 40, 24, 0.2);
+}
+
+.glass-sidebar {
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.34) 0%, rgba(220, 249, 233, 0.18) 58%, rgba(255, 255, 255, 0.30) 100%);
+  backdrop-filter: blur(13px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(13px) saturate(180%) brightness(1.03);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.72),
+    inset -2px 0 6px rgba(16, 102, 54, 0.06);
+}
+
+.glass-inset {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(214, 248, 229, 0.14) 60%, rgba(255, 255, 255, 0.32) 100%);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 3px rgba(16, 102, 54, 0.12),
+    0 8px 20px -10px rgba(10, 40, 24, 0.15);
+}
+
+.glass-bar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(224, 249, 235, 0.18) 100%);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+/* Precision studio fader styling for light-green / white / black theme */
+input[type="range"].studio-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-fader::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(11, 17, 14, 0.14);
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 15px;
+  width: 11px;
+  border-radius: 4px;
+  background: #0b110e;
+  border: 1.5px solid #ffffff;
+  margin-top: -5px;
+  box-shadow: 0 2px 5px rgba(11, 17, 14, 0.28);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].studio-fader:hover::-webkit-slider-thumb {
+  background: #15803d;
+  transform: scale(1.08);
+}
+
+input[type="range"].studio-fader:focus-visible {
+  outline: 2px solid #15803d;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+input[type="range"].studio-fader::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(11, 17, 14, 0.14);
+}
+
+input[type="range"].studio-fader::-moz-range-thumb {
+  height: 15px;
+  width: 11px;
+  border-radius: 4px;
+  background: #0b110e;
+  border: 1.5px solid #ffffff;
+}
+
+/* Clean mint-tinted scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 17, 14, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 17, 14, 0.32);
+}
